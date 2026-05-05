@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MARGO VEGAS — Casino</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        casino: {
+                            dark: '#0a0a0f',
+                            darker: '#050508',
+                            card: '#12121a',
+                            gold: '#d4a843',
+                            goldLight: '#f0d078',
+                            red: '#c0392b',
+                            green: '#27ae60',
+                            blue: '#2980b9',
+                            purple: '#8e44ad',
+                            border: '#1e1e2e',
+                        }
+                    },
+                    fontFamily: {
+                        display: ['Playfair Display', 'serif'],
+                        body: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #0a0a0f; color: #e0e0e0; overflow-x: hidden; }
+        
+        .gold-gradient { background: linear-gradient(135deg, #d4a843, #f0d078, #d4a843); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .gold-bg { background: linear-gradient(135deg, #d4a843, #f0d078, #d4a843); }
+        .gold-border { border-color: #d4a843; }
+        
+        .neon-glow { text-shadow: 0 0 10px rgba(212,168,67,0.5), 0 0 20px rgba(212,168,67,0.3), 0 0 40px rgba(212,168,67,0.1); }
+        .neon-box { box-shadow: 0 0 15px rgba(212,168,67,0.15), inset 0 0 15px rgba(212,168,67,0.05); }
+        .neon-box-strong { box-shadow: 0 0 25px rgba(212,168,67,0.3), inset 0 0 20px rgba(212,168,67,0.1); }
+        
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 0 30px rgba(212,168,67,0.25); }
+        
+        @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @keyframes pulse-gold { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
+        @keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slotSpin { 0% { transform: translateY(0); } 100% { transform: translateY(-100%); } }
+        @keyframes bounceIn { 0% { transform: scale(0.3); opacity: 0; } 50% { transform: scale(1.05); } 70% { transform: scale(0.9); } 100% { transform: scale(1); opacity: 1; } }
+        @keyframes confetti { 0% { transform: translateY(0) rotate(0deg); opacity: 1; } 100% { transform: translateY(-200px) rotate(720deg); opacity: 0; } }
+        
+        .animate-slideUp { animation: slideUp 0.5s ease forwards; }
+        .animate-fadeIn { animation: fadeIn 0.3s ease forwards; }
+        .animate-bounceIn { animation: bounceIn 0.6s ease forwards; }
+        
+        .roulette-wheel { 
+            width: 280px; height: 280px; border-radius: 50%; 
+            background: conic-gradient(
+                #c0392b 0deg 9.73deg, #1a1a2e 9.73deg 19.46deg,
+                #c0392b 19.46deg 29.19deg, #1a1a2e 29.19deg 38.92deg,
+                #c0392b 38.92deg 48.65deg, #1a1a2e 48.65deg 58.38deg,
+                #c0392b 58.38deg 68.11deg, #1a1a2e 68.11deg 77.84deg,
+                #c0392b 77.84deg 87.57deg, #1a1a2e 87.57deg 97.3deg,
+                #27ae60 97.3deg 107.03deg, #1a1a2e 107.03deg 116.76deg,
+                #c0392b 116.76deg 126.49deg, #1a1a2e 126.49deg 136.22deg,
+                #c0392b 136.22deg 145.95deg, #1a1a2e 145.95deg 155.68deg,
+                #c0392b 155.68deg 165.41deg, #1a1a2e 165.41deg 175.14deg,
+                #c0392b 175.14deg 184.87deg, #1a1a2e 184.87deg 194.6deg,
+                #c0392b 194.6deg 204.33deg, #1a1a2e 204.33deg 214.06deg,
+                #c0392b 214.06deg 223.79deg, #1a1a2e 223.79deg 233.52deg,
+                #c0392b 233.52deg 243.25deg, #1a1a2e 243.25deg 252.98deg,
+                #c0392b 252.98deg 262.71deg, #1a1a2e 262.71deg 272.44deg,
+                #c0392b 272.44deg 282.17deg, #1a1a2e 282.17deg 291.9deg,
+                #c0392b 291.9deg 301.63deg, #1a1a2e 301.63deg 311.36deg,
+                #c0392b 311.36deg 321.09deg, #1a1a2e 321.09deg 330.82deg,
+                #c0392b 330.82deg 340.55deg, #1a1a2e 340.55deg 350.28deg,
+                #c0392b 350.28deg 360deg
+            );
+            border: 6px solid #d4a843;
+            box-shadow: 0 0 30px rgba(212,168,67,0.4), inset 0 0 30px rgba(0,0,0,0.5);
+            transition: transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+        }
+        
+        .slot-reel {
+            height: 80px; overflow: hidden; position: relative;
+            background: linear-gradient(180deg, rgba(0,0,0,0.8) 0%, transparent 15%, transparent 85%, rgba(0,0,0,0.8) 100%);
+        }
+        .slot-reel-inner { transition: transform 0.1s; }
+        .slot-symbol { height: 80px; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; }
+        
+        .playing-card {
+            width: 70px; height: 100px; border-radius: 8px;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            font-size: 1rem; font-weight: 700; transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        .playing-card:hover { transform: translateY(-5px); }
+        .card-red { color: #c0392b; background: white; }
+        .card-black { color: #1a1a2e; background: white; }
+        .card-back { background: linear-gradient(135deg, #1a3a5c, #0d2137); border: 2px solid #d4a843; }
+        
+        .chip {
+            width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 0.7rem; cursor: pointer; transition: all 0.2s ease;
+            border: 3px dashed rgba(255,255,255,0.4);
+        }
+        .chip:hover { transform: scale(1.15); }
+        .chip-1 { background: #2980b9; }
+        .chip-5 { background: #c0392b; }
+        .chip-10 { background: #27ae60; }
+        .chip-25 { background: #8e44ad; }
+        .chip-100 { background: #1a1a2e; border-color: #d4a843; color: #d4a843; }
+        .chip-500 { background: #d4a843; color: #1a1a2e; }
+        
+        .toast {
+            position: fixed; top: 20px; right: 20px; z-index: 9999;
+            padding: 16px 24px; border-radius: 12px; font-weight: 600;
+            animation: slideUp 0.3s ease; min-width: 280px;
+            backdrop-filter: blur(10px);
+        }
+        .toast-success { background: rgba(39,174,96,0.9); color: white; }
+        .toast-error { background: rgba(192,57,43,0.9); color: white; }
+        .toast-info { background: rgba(212,168,67,0.9); color: #1a1a2e; }
+        
+        .modal-overlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.7); backdrop-filter: blur(5px);
+            z-index: 1000; display: flex; align-items: center; justify-content: center;
+        }
+        
+        .bet-table-cell {
+            width: 100%; padding: 8px 4px; text-align: center; cursor: pointer;
+            border: 1px solid #1e1e2e; transition: all 0.2s; font-weight: 600; font-size: 0.85rem;
+        }
+        .bet-table-cell:hover { background: rgba(212,168,67,0.2); }
+        .bet-table-cell.selected { background: rgba(212,168,67,0.4); box-shadow: inset 0 0 10px rgba(212,168,67,0.3); }
+        
+        .roulette-number-red { background: #c0392b; color: white; }
+        .roulette-number-black { background: #1a1a2e; color: white; }
+        .roulette-number-green { background: #27ae60; color: white; }
+        
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0a0a0f; }
+        ::-webkit-scrollbar-thumb { background: #d4a843; border-radius: 3px; }
+
+        .confetti-piece {
+            position: fixed; width: 10px; height: 10px; z-index: 9998;
+            animation: confetti 1.5s ease forwards;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-casino-dark">
+    
+    <!-- REGISTRATION MODAL -->
+    <div id="registerModal" class="modal-overlay">
+        <div class="bg-casino-card border border-casino-border rounded-2xl p-8 w-full max-w-md mx-4 neon-box-strong animate-bounceIn">
+            <div class="text-center mb-6">
+                <h1 class="font-display text-4xl font-black gold-gradient mb-2">MARGO VEGAS</h1>
+                <p class="text-casino-gold text-sm neon-glow">🎰 Бонус 5000 грн при реєстрації! 🎰</p>
+            </div>
+            <form id="registerForm" class="space-y-4">
+                <div>
+                    <label class="text-sm text-gray-400 mb-1 block">Ваше ім'я</label>
+                    <input type="text" id="regName" required placeholder="Введіть ім'я..." 
+                        class="w-full bg-casino-darker border border-casino-border rounded-lg px-4 py-3 text-white focus:outline-none focus:border-casino-gold transition-colors">
+                </div>
+                <div>
+                    <label class="text-sm text-gray-400 mb-1 block">Email</label>
+                    <input type="email" id="regEmail" required placeholder="email@example.com" 
+                        class="w-full bg-casino-darker border border-casino-border rounded-lg px-4 py-3 text-white focus:outline-none focus:border-casino-gold transition-colors">
+                </div>
+                <div>
+                    <label class="text-sm text-gray-400 mb-1 block">Пароль</label>
+                    <input type="password" id="regPassword" required placeholder="••••••••" 
+                        class="w-full bg-casino-darker border border-casino-border rounded-lg px-4 py-3 text-white focus:outline-none focus:border-casino-gold transition-colors">
+                </div>
+                <button type="submit" 
+                    class="w-full gold-bg text-casino-darker font-bold py-3 rounded-lg hover:opacity-90 transition-opacity text-lg">
+                    🎁 Зареєструватися та отримати 5000 грн
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MAIN APP -->
+    <div id="mainApp" class="hidden">
+        <!-- HEADER -->
+        <header class="sticky top-0 z-50 bg-casino-darker/95 backdrop-blur-md border-b border-casino-border">
+            <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <h1 class="font-display text-2xl md:text-3xl font-black gold-gradient">MARGO VEGAS</h1>
+                </div>
+                <div class="flex items-center gap-2 md:gap-4">
+                    <div class="flex items-center gap-2 bg-casino-card px-3 py-2 rounded-lg border border-casino-border">
+                        <i data-lucide="banknote" class="w-4 h-4 text-casino-gold"></i>
+                        <span id="headerBalance" class="font-bold text-casino-gold text-sm md:text-base">0</span>
+                        <span class="text-gray-500 text-xs">грн</span>
+                    </div>
+                    <div class="flex items-center gap-2 bg-casino-card px-3 py-2 rounded-lg border border-casino-border">
+                        <i data-lucide="circle-dot" class="w-4 h-4 text-casino-goldLight"></i>
+                        <span id="headerChips" class="font-bold text-casino-goldLight text-sm md:text-base">0</span>
+                        <span class="text-gray-500 text-xs">фішок</span>
+                    </div>
+                    <div class="hidden md:flex items-center gap-2 bg-casino-card px-3 py-2 rounded-lg border border-casino-border">
+                        <i data-lucide="user" class="w-4 h-4 text-gray-400"></i>
+                        <span id="headerName" class="text-sm text-gray-300"></span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- NAVIGATION -->
+        <nav class="bg-casino-darker border-b border-casino-border overflow-x-auto">
+            <div class="max-w-7xl mx-auto px-4 flex gap-1">
+                <button onclick="showSection('lobby')" data-nav="lobby" class="nav-btn active px-4 py-3 text-sm font-semibold whitespace-nowrap transition-colors border-b-2 border-casino-gold text-casino-gold">
+                    🏠 Лобі
+                </button>
+                <button onclick="showSection('roulette')" data-nav="roulette" class="nav-btn px-4 py-3 text-sm font-semibold whitespace-nowrap transition-colors border-b-2 border-transparent text-gray-400 hover:text-white">
+                    🎡 Рулетка
+                </button>
+                <button onclick="showSection('slots')" data-nav="slots" class="nav-btn px-4 py-3 text-sm font-semibold whitespace-nowrap transition-colors border-b-2 border-transparent text-gray-400 hover:text-white">
+                    🎰 Слоти
+                </button>
+                <button onclick="showSection('blackjack')" data-nav="blackjack" class="nav-btn px-4 py-3 text-sm font-semibold whitespace-nowrap transition-colors border-b-2 border-transparent text-gray-400 hover:text-white">
+                    🃏 Блек Джек
+                </button>
+                <button onclick="showSection('exchange')" data-nav="exchange" class="nav-btn px-4 py-3 text-sm font-semibold whitespace-nowrap transition-colors border-b-2 border-transparent text-gray-400 hover:text-white">
+                    💱 Обмін
+                </button>
+            </div>
+        </nav>
+
+        <!-- SECTIONS CONTAINER -->
+        <main class="max-w-7xl mx-auto px-4 py-6">
+
+            <!-- LOBBY -->
+            <section id="section-lobby" class="section-active">
+                <div class="text-center mb-8 animate-slideUp">
+                    <h2 class="font-display text-4xl md:text-5xl font-black gold-gradient mb-3 neon-glow">Ласкаво просимо до MARGO VEGAS!</h2>
+                    <p class="text-gray-400 text-lg">Оберіть гру та почніть вигравати 💰</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+                    <div onclick="showSection('roulette')" class="card-hover cursor-pointer bg-casino-card border border-casino-border rounded-xl p-6 neon-box">
+                        <div class="text-4xl mb-4">🎡</div>
+                        <h3 class="font-display text-xl font-bold text-white mb-2">Рулетка</h3>
+                        <p class="text-gray-400 text-sm mb-4">Класична європейська рулетка з числами від 0 до 36</p>
+                        <span class="gold-gradient font-semibold text-sm">Грати →</span>
+                    </div>
+                    <div onclick="showSection('slots')" class="card-hover cursor-pointer bg-casino-card border border-casino-border rounded-xl p-6 neon-box">
+                        <div class="text-4xl mb-4">🎰</div>
+                        <h3 class="font-display text-xl font-bold text-white mb-2">Слоти</h3>
+                        <p class="text-gray-400 text-sm mb-4">Обертайте барабани та збирайте виграшні комбінації!</p>
+                        <span class="gold-gradient font-semibold text-sm">Грати →</span>
+                    </div>
+                    <div onclick="showSection('blackjack')" class="card-hover cursor-pointer bg-casino-card border border-casino-border rounded-xl p-6 neon-box">
+                        <div class="text-4xl mb-4">🃏</div>
+                        <h3 class="font-display text-xl font-bold text-white mb-2">Блек Джек</h3>
+                        <p class="text-gray-400 text-sm mb-4">Наберіть 21 або переможіть дилера!</p>
+                        <span class="gold-gradient font-semibold text-sm">Грати →</span>
+                    </div>
+                    <div onclick="showSection('exchange')" class="card-hover cursor-pointer bg-casino-card border border-casino-border rounded-xl p-6 neon-box">
+                        <div class="text-4xl mb-4">💱</div>
+                        <h3 class="font-display text-xl font-bold text-white mb-2">Обмін фішок</h3>
+                        <p class="text-gray-400 text-sm mb-4">Конвертуйте фішки в грн та навпаки</p>
+                        <span class="gold-gradient font-semibold text-sm">Обмін →</span>
+                    </div>
+                </div>
+
+                <!-- Stats -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                    <div class="bg-casino-card border border-casino-border rounded-xl p-4 text-center">
+                        <p class="text-gray-500 text-xs mb-1">Баланс</p>
+                        <p id="lobbyBalance" class="text-xl font-bold text-casino-gold">0 грн</p>
+                    </div>
+                    <div class="bg-casino-card border border-casino-border rounded-xl p-4 text-center">
+                        <p class="text-gray-500 text-xs mb-1">Фішки</p>
+                        <p id="lobbyChips" class="text-xl font-bold text-casino-goldLight">0</p>
+                    </div>
+                    <div class="bg-casino-card border border-casino-border rounded-xl p-4 text-center">
+                        <p class="text-gray-500 text-xs mb-1">Всього ігор</p>
+                        <p id="lobbyGames" class="text-xl font-bold text-white">0</p>
+                    </div>
+                    <div class="bg-casino-card border border-casino-border rounded-xl p-4 text-center">
+                        <p class="text-gray-500 text-xs mb-1">Виграшів</p>
+                        <p id="lobbyWins" class="text-xl font-bold text-green-400">0</p>
+                    </div>
+                </div>
+
+                <!-- History -->
+                <div class="bg-casino-card border border-casino-border rounded-xl p-5">
+                    <h3 class="font-display text-lg font-bold text-white mb-3 flex items-center gap-2">
+                        <i data-lucide="history" class="w-5 h-5 text-casino-gold"></i>
+                        Історія ігор
+                    </h3>
+                    <div id="lobbyHistory" class="space-y-2 max-h-60 overflow-y-auto">
+                        <p class="text-gray-500 text-sm text-center py-4">Ще не було ігор. Почніть грати!</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ROULETTE -->
+            <section id="section-roulette" class="hidden">
+                <h2 class="font-display text-3xl font-black gold-gradient mb-6 text-center neon-glow">🎡 Рулетка</h2>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Wheel -->
+                    <div class="lg:col-span-1 flex flex-col items-center">
+                        <div class="relative mb-4">
+                            <div id="rouletteWheel" class="roulette-wheel flex items-center justify-center">
+                                <div class="w-16 h-16 rounded-full bg-casino-darker border-4 border-casino-gold flex items-center justify-center shadow-lg">
+                                    <span id="rouletteResult" class="text-white font-bold text-lg">?</span>
+                                </div>
+                            </div>
+                            <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-2 text-2xl">▼</div>
+                        </div>
+                        <button onclick="spinRoulette()" id="rouletteSpinBtn" 
+                            class="gold-bg text-casino-darker font-bold px-8 py-3 rounded-xl hover:opacity-90 transition-all text-lg neon-box-strong">
+                            🎡 Крутити
+                        </button>
+                        <div id="rouletteLastNumbers" class="flex gap-1 mt-4 flex-wrap justify-center max-w-xs"></div>
+                    </div>
+                    
+                    <!-- Betting Table -->
+                    <div class="lg:col-span-2">
+                        <div class="bg-casino-card border border-casino-border rounded-xl p-4 neon-box">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-sm text-gray-400">Ставка:</span>
+                                <span id="rouletteCurrentBet" class="text-casino-gold font-bold">0 фішок</span>
+                            </div>
+                            
+                            <!-- Chips selector -->
+                            <div class="flex gap-2 mb-4 flex-wrap">
+                                <div onclick="selectRouletteChip(1)" class="chip chip-1">1</div>
+                                <div onclick="selectRouletteChip(5)" class="chip chip-5">5</div>
+                                <div onclick="selectRouletteChip(10)" class="chip chip-10">10</div>
+                                <div onclick="selectRouletteChip(25)" class="chip chip-25">25</div>
+                                <div onclick="selectRouletteChip(100)" class="chip chip-100">100</div>
+                                <div onclick="selectRouletteChip(500)" class="chip chip-500">500</div>
+                            </div>
+
+                            <div id="selectedChipDisplay" class="text-center mb-3 text-sm text-gray-400">
+                                Оберіть фішку та натисніть на поле ставки
+                            </div>
+                            
+                            <!-- Number grid -->
+                            <div class="grid grid-cols-3 gap-0.5 mb-2">
+                                <div onclick="placeRouletteBet('0', 35)" class="bet-table-cell roulette-number-green rounded-tl-lg">0</div>
+                                <div class="bg-casino-darker"></div>
+                                <div class="bg-casino-darker"></div>
+                            </div>
+                            <div id="rouletteGrid" class="grid grid-cols-3 gap-0.5 mb-2"></div>
+                            
+                            <!-- Outside bets -->
+                            <div class="grid grid-cols-3 gap-0.5 mb-1">
+                                <div onclick="placeRouletteBet('1-12', 2)" class="bet-table-cell bg-casino-darker text-gray-300 text-xs">1-12</div>
+                                <div onclick="placeRouletteBet('13-24', 2)" class="bet-table-cell bg-casino-darker text-gray-300 text-xs">13-24</div>
+                                <div onclick="placeRouletteBet('25-36', 2)" class="bet-table-cell bg-casino-darker text-gray-300 text-xs">25-36</div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-0.5 mb-1">
+                                <div onclick="placeRouletteBet('1-18', 1)" class="bet-table-cell bg-casino-darker text-gray-300 text-xs">1-18</div>
+                                <div onclick="placeRouletteBet('19-36', 1)" class="bet-table-cell bg-casino-darker text-gray-300 text-xs">19-36</div>
+                                <div onclick="placeRouletteBet('even', 1)" class="bet-table-cell bg-casino-darker text-gray-300 text-xs">Парні</div>
+                                <div onclick="placeRouletteBet('odd', 1)" class="bet-table-cell bg-casino-darker text-gray-300 text-xs">Непарні</div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-0.5">
+                                <div onclick="placeRouletteBet('red', 1)" class="bet-table-cell roulette-number-red text-xs">🔴 Червоне</div>
+                                <div onclick="placeRouletteBet('black', 1)" class="bet-table-cell roulette-number-black text-xs">⚫ Чорне</div>
+                            </div>
+                            
+                            <button onclick="clearRouletteBets()" class="mt-3 w-full bg-red-900/30 hover:bg-red-900/50 text-red-400 py-2 rounded-lg transition-colors text-sm">
+                                ✕ Очистити ставки
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLOTS -->
+            <section id="section-slots" class="hidden">
+                <h2 class="font-display text-3xl font-black gold-gradient mb-6 text-center neon-glow">🎰 Слоти</h2>
+                
+                <div class="max-w-lg mx-auto">
+                    <div class="bg-casino-card border border-casino-border rounded-2xl p-6 neon-box-strong">
+                        <!-- Slot machine display -->
+                        <div class="bg-casino-darker rounded-xl p-4 mb-4 border border-casino-border">
+                            <div class="grid grid-cols-3 gap-3">
+                                <div class="slot-reel rounded-lg border border-casino-border overflow-hidden">
+                                    <div id="slotReel1" class="slot-reel-inner">
+                                        <div class="slot-symbol">🍒</div>
+                                    </div>
+                                </div>
+                                <div class="slot-reel rounded-lg border border-casino-border overflow-hidden">
+                                    <div id="slotReel2" class="slot-reel-inner">
+                                        <div class="slot-symbol">🍋</div>
+                                    </div>
+                                </div>
+                                <div class="slot-reel rounded-lg border border-casino-border overflow-hidden">
+                                    <div id="slotReel3" class="slot-reel-inner">
+                                        <div class="slot-symbol">🍊</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="slotWinLine" class="hidden mt-2 text-center text-casino-gold font-bold text-lg animate-bounceIn"></div>
+                        </div>
+                        
+                        <!-- Bet amount -->
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-gray-400 text-sm">Ставка:</span>
+                            <div class="flex items-center gap-2">
+                                <button onclick="changeSlotBet(-10)" class="bg-casino-darker border border-casino-border px-3 py-1 rounded-lg text-white hover:border-casino-gold transition-colors">−</button>
+                                <span id="slotBetAmount" class="text-casino-gold font-bold text-lg min-w-[60px] text-center">10</span>
+                                <button onclick="changeSlotBet(10)" class="bg-casino-darker border border-casino-border px-3 py-1 rounded-lg text-white hover:border-casino-gold transition-colors">+</button>
+                            </div>
+                            <span class="text-gray-500 text-xs">фішок</span>
+                        </div>
+                        
+                        <!-- Spin button -->
+                        <button onclick="spinSlots()" id="slotSpinBtn"
+                            class="w-full gold-bg text-casino-darker font-bold py-4 rounded-xl hover:opacity-90 transition-all text-xl neon-box-strong">
+                            🎰 Крутити!
+                        </button>
+                        
+                        <!-- Paytable -->
+                        <div class="mt-4 bg-casino-darker rounded-lg p-3 border border-casino-border">
+                            <p class="text-xs text-gray-500 mb-2 text-center">Таблиця виплат</p>
+                            <div class="grid grid-cols-2 gap-1 text-xs">
+                                <div class="flex justify-between px-2 py-1"><span>💎💎💎</span><span class="text-casino-gold">×50</span></div>
+                                <div class="flex justify-between px-2 py-1"><span>7️⃣7️⃣7️⃣</span><span class="text-casino-gold">×30</span></div>
+                                <div class="flex justify-between px-2 py-1"><span>🍒🍒🍒</span><span class="text-casino-gold">×20</span></div>
+                                <div class="flex justify-between px-2 py-1"><span>🔔🔔🔔</span><span class="text-casino-gold">×15</span></div>
+                                <div class="flex justify-between px-2 py-1"><span>⭐⭐⭐</span><span class="text-casino-gold">×10</span></div>
+                                <div class="flex justify-between px-2 py-1"><span>🍋🍋🍋</span><span class="text-casino-gold">×8</span></div>
+                                <div class="flex justify-between px-2 py-1"><span>🍊🍊🍊</span><span class="text-casino-gold">×5</span></div>
+                                <div class="flex justify-between px-2 py-1"><span>2 однакові</span><span class="text-casino-gold">×2</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BLACKJACK -->
+            <section id="section-blackjack" class="hidden">
+                <h2 class="font-display text-3xl font-black gold-gradient mb-6 text-center neon-glow">🃏 Блек Джек</h2>
+                
+                <div class="max-w-2xl mx-auto">
+                    <div class="bg-casino-card border border-casino-border rounded-2xl p-6 neon-box-strong">
+                        <!-- Dealer -->
+                        <div class="mb-6">
+                            <div class="flex items-center justify-between mb-3">
+                                <h3 class="text-gray-400 font-semibold">🤵 Дилер</h3>
+                                <span id="bjDealerScore" class="bg-casino-darker px-3 py-1 rounded-lg text-sm font-bold text-white">0</span>
+                            </div>
+                            <div id="bjDealerCards" class="flex gap-2 flex-wrap min-h-[110px] items-center">
+                                <p class="text-gray-600 text-sm">Почніть гру</p>
+                            </div>
+                        </div>
+                        
+                        <div class="border-t border-casino-border my-4"></div>
+                        
+                        <!-- Player -->
+                        <div class="mb-6">
+                            <div class="flex items-center justify-between mb-3">
+                                <h3 class="text-casino-gold font-semibold">👤 Ви</h3>
+                                <span id="bjPlayerScore" class="bg-casino-darker px-3 py-1 rounded-lg text-sm font-bold text-casino-gold">0</span>
+                            </div>
+                            <div id="bjPlayerCards" class="flex gap-2 flex-wrap min-h-[110px] items-center">
+                                <p class="text-gray-600 text-sm">Почніть гру</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Result -->
+                        <div id="bjResult" class="text-center mb-4 text-xl font-bold hidden"></div>
+                        
+                        <!-- Bet -->
+                        <div class="flex items-center justify-between mb-4 bg-casino-darker rounded-lg p-3">
+                            <span class="text-gray-400 text-sm">Ставка:</span>
+                            <div class="flex items-center gap-2">
+                                <button onclick="changeBjBet(-10)" class="bg-casino-card border border-casino-border px-3 py-1 rounded-lg text-white hover:border-casino-gold transition-colors">−</button>
+                                <span id="bjBetAmount" class="text-casino-gold font-bold text-lg min-w-[60px] text-center">10</span>
+                                <button onclick="changeBjBet(10)" class="bg-casino-card border border-casino-border px-3 py-1 rounded-lg text-white hover:border-casino-gold transition-colors">+</button>
+                            </div>
+                            <span class="text-gray-500 text-xs">фішок</span>
+                        </div>
+                        
+                        <!-- Actions -->
+                        <div id="bjActions" class="grid grid-cols-2 gap-3">
+                            <button onclick="startBj()" id="bjDealBtn" class="gold-bg text-casino-darker font-bold py-3 rounded-xl hover:opacity-90 transition-all">
+                                🃏 Роздати
+                            </button>
+                            <button onclick="bjHit()" id="bjHitBtn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl transition-all hidden">
+                                👆 Ще
+                            </button>
+                            <button onclick="bjStand()" id="bjStandBtn" class="bg-red-600 hover:bg-red-700 text-white font-bold py-3 rounded-xl transition-all hidden">
+                                ✋ Стоп
+                            </button>
+                            <button onclick="bjDouble()" id="bjDoubleBtn" class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 rounded-xl transition-all hidden">
+                                💰 Подвійна
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- EXCHANGE -->
+            <section id="section-exchange" class="hidden">
+                <h2 class="font-display text-3xl font-black gold-gradient mb-6 text-center neon-glow">💱 Обмін фішок</h2>
+                
+                <div class="max-w-xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Money to Chips -->
+                    <div class="bg-casino-card border border-casino-border rounded-2xl p-6 neon-box">
+                        <div class="text-center mb-4">
+                            <div class="text-4xl mb-2">💰→🏵️</div>
+                            <h3 class="font-display text-lg font-bold text-white">Гроші → Фішки</h3>
+                            <p class="text-gray-500 text-xs mt-1">1 грн = 1 фішка</p>
+                        </div>
+                        <div class="mb-4">
+                            <label class="text-sm text-gray-400 mb-1 block">Сума в грн</label>
+                            <input type="number" id="moneyToChipsInput" min="1" placeholder="100" 
+                                class="w-full bg-casino-darker border border-casino-border rounded-lg px-4 py-3 text-white focus:outline-none focus:border-casino-gold transition-colors">
+                        </div>
+                        <div class="flex justify-between text-sm mb-4 bg-casino-darker rounded-lg p-3">
+                            <span class="text-gray-400">Отримаєте:</span>
+                            <span id="moneyToChipsPreview" class="text-casino-goldLight font-bold">0 фішок</span>
+                        </div>
+                        <button onclick="exchangeMoneyToChips()" class="w-full gold-bg text-casino-darker font-bold py-3 rounded-xl hover:opacity-90 transition-all">
+                            💱 Обміняти
+                        </button>
+                    </div>
+                    
+                    <!-- Chips to Money -->
+                    <div class="bg-casino-card border border-casino-border rounded-2xl p-6 neon-box">
+                        <div class="text-center mb-4">
+                            <div class="text-4xl mb-2">🏵️→💰</div>
+                            <h3 class="font-display text-lg font-bold text-white">Фішки → Гроші</h3>
+                            <p class="text-gray-500 text-xs mt-1">1 фішка = 1 грн</p>
+                        </div>
+                        <div class="mb-4">
+                            <label class="text-sm text-gray-400 mb-1 block">Кількість фішок</label>
+                            <input type="number" id="chipsToMoneyInput" min="1" placeholder="100" 
+                                class="w-full bg-casino-darker border border-casino-border rounded-lg px-4 py-3 text-white focus:outline-none focus:border-casino-gold transition-colors">
+                        </div>
+                        <div class="flex justify-between text-sm mb-4 bg-casino-darker rounded-lg p-3">
+                            <span class="text-gray-400">Отримаєте:</span>
+                            <span id="chipsToMoneyPreview" class="text-casino-gold font-bold">0 грн</span>
+                        </div>
+                        <button onclick="exchangeChipsToMoney()" class="w-full bg-casino-goldLight text-casino-darker font-bold py-3 rounded-xl hover:opacity-90 transition-all">
+                            💱 Обміняти
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Current balances -->
+                <div class="max-w-xl mx-auto mt-6 bg-casino-card border border-casino-border rounded-2xl p-6 neon-box">
+                    <h3 class="font-display text-lg font-bold text-white mb-4 text-center">📊 Ваші баланси</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-casino-darker rounded-xl p-4 text-center">
+                            <i data-lucide="banknote" class="w-8 h-8 text-casino-gold mx-auto mb-2"></i>
+                            <p id="exchangeMoney" class="text-2xl font-bold text-casino-gold">0</p>
+                            <p class="text-gray-500 text-xs">грн</p>
+                        </div>
+                        <div class="bg-casino-darker rounded-xl p-4 text-center">
+                            <i data-lucide="circle-dot" class="w-8 h-8 text-casino-goldLight mx-auto mb-2"></i>
+                            <p id="exchangeChips" class="text-2xl font-bold text-casino-goldLight">0</p>
+                            <p class="text-gray-500 text-xs">фішок</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+<script src="https://deepsite.hf.co/deepsite-badge.js"></script>
+</body>
+</html>
